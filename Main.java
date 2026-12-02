@@ -39,6 +39,8 @@ public class Main
 		//get rows and columns
 		//readInMatrix()
 		//readInMatrix() 2
+
+		//boundary logic should be here and passed to each thread when its initialized
 		//determine quadrant boundaries
 		//pass each quadrant to thread1/2/3/4
 					//each thread will add its corresponding quadrant from each matrix
