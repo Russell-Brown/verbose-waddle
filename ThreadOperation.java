@@ -1,50 +1,31 @@
 public class ThreadOperation extends Thread
 {
-    int rows;
-    int columns;
-    int[][] a,b,c;
+    int[] quadBounds;
+    int[][] a,b, c;
     int quadInd;
-    public void ThreadOperation(int rows, int columns, int[][] a, int[][] b, int[][]c, int quadInd)
+
+    //Constructor
+    public ThreadOperation(int[] bounds, int[][] a, int[][] b, int[][]c, int quadInd)
     {
-        this.rows = rows;
-        this.columns = columns;
+        this.quadBounds = bounds;
         this.a = a; //first matrix (top half)
         this.b = b; //second matrix (bottom half)
-        this.c = c; //third matrix, a+b
+        this.c = c; //Added matrix (result of a + b)
         this.quadInd = quadInd; //Tells the thread which quadrant its working with
-
+                                //Only used for the determineBoundaries(), could probably just use
+                                //an identifier from the object itself instead
     }
-    //Constructor should have rows, columns, 3 matrices, and a quadrant indicator
+
 
     public void run()
     {
-        //The following doesnt work
-        int rowBoundary;
-        int columnBoundary;
-        if(this.quadInd == 1 || this.quadInd == 2)
+        //nested for loop to cycle through [row][column] and a[i][j]+b[i][j] = c[i][j]
+        for(int i = this.quadBounds[0]; i <= this.quadBounds[1]; i++)
         {
-            rowBoundary = this.rows / 2;
-        }
-        if(this.quadInd == 1 || this.quadInd == 3)
-        {
-            columnBoundary = this.columns / 2;
-        }
-        if (this.quadInd == 3 || this.quadInd == 4)
-        {
-            rowBoundary = this.rows % 2;
-        }
-        if (this.quadInd == 2 || this.quadInd == 4)
-        {
-            columnBoundary = this.columns % 2;
-        }
-        for()
-        {
-            for()
+            for(int j = this.quadBounds[2]; j <= this.quadBounds[3]; j++)
             {
-
+                this.c[i][j] = this.a[i][j] + this.b[i][j];
             }
         }
-        //determine boundaries of indicated quadrant
-        //nested for loop to cycle through [row][column] and a[i][j]+b[i][j] = c[i][j]
     }//run()
 }//ThreadOperation
